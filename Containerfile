@@ -1,11 +1,11 @@
-FROM registry.access.redhat.com/ubi9-minimal:9.9-1796838022@sha256:597d58634e145d840c1508f8c4997e4b3e3a946447f50ab45324ebfcc4769e69 AS build
+FROM registry.access.redhat.com/ubi9-minimal:9.9-1797412463@sha256:cdad2bb34938366adda32bf0577b401825b78c0f07bcf2bbd3242b684320a5eb AS build
 
 RUN microdnf install -y gzip jq tar && microdnf clean all
 
 ADD bin/download-oc-tools.sh .
 RUN ./download-oc-tools.sh
 
-FROM registry.access.redhat.com/ubi9-minimal:9.9-1796838022@sha256:597d58634e145d840c1508f8c4997e4b3e3a946447f50ab45324ebfcc4769e69
+FROM registry.access.redhat.com/ubi9-minimal:9.9-1797412463@sha256:cdad2bb34938366adda32bf0577b401825b78c0f07bcf2bbd3242b684320a5eb
 
 LABEL org.opencontainers.image.source="https://github.com/johankok/ubi9-oc-tools" \
       org.opencontainers.image.description="Let's run oc, openshift-install and oc mirror in a container"
